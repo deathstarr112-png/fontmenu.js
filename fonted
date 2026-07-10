@@ -1,0 +1,52 @@
+// F1 Spotify Font Menu - Spicetify Extension
+
+(function fontMenu() {
+
+    const fonts = [
+        "Arial",
+        "Consolas",
+        "Courier New",
+        "Comic Sans MS",
+        "Times New Roman",
+        "Verdana"
+    ];
+
+    function applyFont(font) {
+        document.body.style.fontFamily = font;
+
+        document.querySelectorAll("*").forEach(el => {
+            el.style.fontFamily = font;
+        });
+
+        Spicetify.showNotification("Font changed to: " + font);
+    }
+
+    function openMenu() {
+        let choice = prompt(
+`Spotify Font Menu
+
+1 - Arial
+2 - Consolas
+3 - Courier New
+4 - Comic Sans MS
+5 - Times New Roman
+6 - Verdana
+
+Choose a font number:`
+        );
+
+        let index = Number(choice) - 1;
+
+        if (fonts[index]) {
+            applyFont(fonts[index]);
+        }
+    }
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "F1") {
+            e.preventDefault();
+            openMenu();
+        }
+    });
+
+})();
